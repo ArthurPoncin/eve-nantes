@@ -53,8 +53,10 @@ return [
         'routes' => [
             /*
              * Route for accessing parsed swagger annotations.
+             * Préfixé par /api pour que Traefik (prod) route le JSON et les
+             * assets vers le backend : /api/docs et /api/docs/asset/...
              */
-            'docs' => 'docs',
+            'docs' => 'api/docs',
 
             /*
              * Route for Oauth2 authentication callback.
