@@ -163,8 +163,8 @@ push main ─┬─> tests backend (PHPUnit) ──────────┐
                      données au boot), Traefik termine le TLS.
 ```
 
-Aucun déploiement manuel : si les tests passent, la production est à jour quelques minutes plus tard.
+Aucun déploiement manuel : si les tests passent, la production est à jour quelques minutes plus tard..
 
 ---
 
-*Projet réalisé dans le cadre du module Webservice — EPSI.*
+*Projet réalisé dans le cadre du module Webservice — EPSI.* 
