@@ -1,6 +1,6 @@
 # 🌙 NOCTAMBULE
 
-> Le compagnon des nuits nantaises — découvrir où sortir, composer sa soirée, et la partager.
+> Le compagnon des nuits nantaises : découvrir où sortir, composer sa soirée, et la partager.
 
 **Démo en ligne** : [noctambule.zespri.duckdns.org](https://noctambule.zespri.duckdns.org) · **Documentation API (Swagger)** : [/api/documentation](https://noctambule.zespri.duckdns.org/api/documentation)
 
@@ -17,14 +17,6 @@ Elle agrège des données publiques (open data métropolitain, OpenStreetMap, m�
 
 L'application est volontairement **100 % gratuite côté APIs** : toutes les sources de données sont publiques ou en free tier, aucune ne nécessite d'abonnement payant.
 
-## Équipe
-
-| Membre | Contact |
-|---|---|
-| Martin Ornh | martin.ornh@ecoles-epsi.net |
-| Arthur Poncin | poncin.arthur@gmail.com |
-| Foidjou Daumard | foidjou.daumard@gmail.com |
-
 ## Fonctionnalités
 
 ### 🗺️ Découvrir
@@ -33,7 +25,7 @@ L'application est volontairement **100 % gratuite côté APIs** : toutes les sou
 - **Agenda** : concerts, festivals, bals, spectacles d'humour et arts de la rue sur les 2 prochains mois.
 
 ### 🍸 Composer sa soirée
-- **Générateur de soirée** : ambiance + envies → un itinéraire bar/événement cohérent, narré par **Mistral AI** (avec repli sur une narration locale si l'API est indisponible — l'application ne dépend jamais d'un service externe pour fonctionner).
+- **Générateur de soirée** : ambiance + envies → un itinéraire bar/événement cohérent, narré par **Mistral AI** (avec repli sur une narration locale si l'API est indisponible, l'application ne dépend jamais d'un service externe pour fonctionner).
 - **Partage par email** du programme de la soirée (via Resend).
 
 ### 🏃 Le « Strava de la nuit »
@@ -97,13 +89,13 @@ Webservice/
 - **API REST versionnée** (`/api/v1/…`) : réponses JSON normalisées par des API Resources, validation par Form Requests, erreurs structurées.
 - **Authentification Sanctum** : tokens bearer ; les routes publiques (lieux, événements, météo) restent accessibles sans compte, les routes sociales (favoris, avis, check-ins, fil) sont protégées.
 - **Rate limiting** sur les endpoints sensibles (partage email, recherche).
-- La SPA consomme exclusivement l'API — aucun rendu côté serveur.
+- La SPA consomme exclusivement l'API, aucun rendu côté serveur.
 
 ## Documentation API
 
 L'API est intégralement documentée en **OpenAPI 3** via des attributs PHP 8 posés directement sur les contrôleurs et les Resources (source unique de vérité, vérifiée par les tests).
 
-- Swagger UI : [`/api/documentation`](https://noctambule.zespri.duckdns.org/api/documentation) — toutes les opérations sont essayables depuis l'interface, avec authentification bearer intégrée.
+- Swagger UI : [`/api/documentation`](https://noctambule.zespri.duckdns.org/api/documentation), toutes les opérations sont essayables depuis l'interface, avec authentification bearer intégrée.
 - La spec est régénérée automatiquement à chaque démarrage du conteneur.
 
 ## Lancer le projet en local
@@ -135,15 +127,15 @@ L'application est alors disponible sur :
 ## Tests
 
 ```bash
-# Backend — 142 tests (sqlite en mémoire, HTTP mocké : aucun appel réseau réel)
+# Backend : 142 tests (sqlite en mémoire, HTTP mocké : aucun appel réseau réel)
 docker compose run --rm --no-deps -e APP_ENV=testing -e DB_CONNECTION=sqlite \
   -e DB_DATABASE=:memory: -e CACHE_STORE=array -e SESSION_DRIVER=array \
   -e QUEUE_CONNECTION=sync --entrypoint sh backend -c 'php artisan test'
 
-# Frontend — 150 tests unitaires (Vitest + Testing Library, API mockée par MSW)
+# Frontend : 150 tests unitaires (Vitest + Testing Library, API mockée par MSW)
 cd frontend && npm ci && npm test
 
-# E2E — parcours complets dans un vrai navigateur (Playwright)
+# E2E : parcours complets dans un vrai navigateur (Playwright)
 cd frontend && npm run e2e
 ```
 
@@ -163,8 +155,5 @@ push main ─┬─> tests backend (PHPUnit) ──────────┐
                      données au boot), Traefik termine le TLS.
 ```
 
-Aucun déploiement manuel : si les tests passent, la production est à jour quelques minutes plus tard..
+Aucun déploiement manuel : si les tests passent, la production est à jour quelques minutes plus tard.
 
----
-
-*Projet réalisé dans le cadre du module Webservice — EPSI.* 
